@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # --- SERVICIO DE BASE DE DATOS ---
+  db:
+    image: postgres:15-alpine
+    container_name: expense_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432" # Expuesto solo para desarrollo, en prod se puede comentar
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Persistencia: Si borras el container, los datos siguen aquí
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql # Script inicial (crea tablas al arrancar)
+    networks:
+      - app-network
+
+  # --- SERVICIO BACKEND (API Node/Express) ---
+  api:
+    build: ./api # Asumiendo que crearás una carpeta 'backend'
+    container_name: expense_api
+    restart: always
+    depends_on:
+      - db
+    environment:
+      PORT: 3000
+      # Cadena de conexión usando el nombre del servicio 'db'
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+    ports:
+      - "3000:3000"
+    networks:
+      - app-network
+
+  # --- SERVICIO FRONTEND (React + Nginx) ---
+  web:
+    build: 
+      context: ./frontend # Busca el Dockerfile dentro de 'frontend'
+      # Pasamos la URL de la API en tiempo de compilación (Build Time)
+      args:
+        # IMPORTANTE: Como React corre en el navegador del usuario, 
+        # esta URL debe ser accesible desde fuera de Docker (tu host).
+        # En desarrollo local es http://localhost:3000/api/expenses
+        VITE_API_URL: http://localhost:3000/api/expenses
+    container_name: expense_web
+    restart: always
+    depends_on:
+      - api
+    ports:
+      - "80:80" # El frontend estará disponible en http://localhost
+    networks:
+      - app-network
+
+volumes:
+  pgdata: # Definición del volumen
+
+networks:
+  app-network:
+    driver: bridge

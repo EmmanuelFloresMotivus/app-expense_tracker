@@ -1,0 +1,36 @@
+--- Dependencias ---
+
+node_modules/
+npm-debug.log
+yarn-error.log
+
+--- Archivos de Sistema ---
+
+.DS_Store
+Thumbs.db
+
+--- Variables de Entorno (CRÍTICO) ---
+
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+--- Builds de Producción ---
+
+dist/
+build/
+out/
+
+--- Docker ---
+
+Si mapeaste volúmenes locales dentro de la carpeta (ej. ./pgdata)
+
+pgdata/
+postgres-data/
+
+--- IDEs ---
+
+.vscode/
+.idea/

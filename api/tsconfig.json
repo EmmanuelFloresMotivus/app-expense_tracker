@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "es2016",          /* Versión de JS a la que se compila */
+    "module": "commonjs",        /* Sistema de módulos de Node.js */
+    "rootDir": "./src",          /* Dónde están tus archivos .ts */
+    "outDir": "./dist",          /* Dónde se guardarán los .js compilados */
+    "strict": true,              /* Activa todas las reglas estrictas de tipo */
+    "esModuleInterop": true,     /* Permite compatibilidad con módulos antiguos */
+    "skipLibCheck": true,        /* Salta chequeo de tipos en librerías externas (ahorra tiempo) */
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*"],       /* Incluir todo lo que esté en src */
+  "exclude": ["node_modules"]    /* Ignorar la carpeta gigante de dependencias */
+}
